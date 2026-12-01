@@ -9,4 +9,4 @@ Atelier 1 : prévoir la portée (seance-1/portee.js)
 | 5 | Bissap puis Garba | La variable la plus proche masque l'autre. Dehors, boisson reste Garba. | Oui |
 | 6 | Erreur : Cannot access 'quantite' before initialization | Avec let, on ne peut pas l'utiliser avant sa déclaration. | Oui |
 | 7 | 10 | interieure voit n de exterieure : 5 * 2. | Oui |
-| 8 | var : 4 trois fois, puis let : 1, 2, 3 | var n'a qu'une variable i, qui vaut 4 à la fin. let crée un j par tour. | Oui |
+| 8 | var : 4 trois fois, puis let : 1, 2, 3 | var n'a qu'une variable i, qui vaut 4 à la fin. let crée un j par tour. | Oui |.
