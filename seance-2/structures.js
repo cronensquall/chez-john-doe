@@ -88,12 +88,4 @@ verifier("5. platsCommandes : 11 plats différents", essayer(() => platsCommande
 verifier("6. platsJamaisCommandes", essayer(() => platsJamaisCommandes(plats, commandes)), ["Foutou sauce graine"]);
 bilan();
 
-// ---------- Étape 3 : choisir la bonne structure ----------
-/*
-a) Afficher la carte dans l'ordre, triée par prix : tableau (ordre et parcours)
-b) Retrouver le prix d'un plat à partir de son id, des centaines de fois par seconde : Map (get direct par identifiant)
-c) Mémoriser les numéros de commande déjà envoyés pour ne jamais en envoyer une deux fois : Set (unicité et has rapide)
-d) Décrire les réglages de l'application (devise, frais de livraison, téléphone) : objet (propriétés connues, lecture claire)
-e) Compter le nombre de ventes de chaque plat sur le mois : Map (compteur par clé)
-f) La liste des étapes d'une livraison, dans l'ordre : tableau (l'ordre compte)
-*/
+
