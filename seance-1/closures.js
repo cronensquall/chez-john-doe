@@ -7,24 +7,64 @@ import { verifier, bilan } from "../outils/verifier.js";
 // ---------- Étape 1 : le générateur de numéros ----------
 // Renvoie une fonction qui renvoie depart + 1, puis depart + 2, etc.
 function creerGenerateurDeNumeros(depart) {
-  // À compléter
+  let numero = depart; // privé : chaque appel crée sa propre boîte
+  return () => {
+    numero = numero + 1;
+    return numero;
+  };
+  // Q1 : le 2e générateur (500) ne modifie pas le 1er, car chaque appel
+  // de creerGenerateurDeNumeros crée sa propre variable « numero ».
 }
 
 // ---------- Étape 2 : la fabrique de remises ----------
 // Renvoie une fonction (prix) => prix remisé, arrondi à l'entier (Math.round)
 function creerRemise(pourcentage) {
-  // À compléter
+  return (prix) => Math.round(prix - (prix * pourcentage) / 100);
+  // Q2 : plats.map((p) => creerRemise(15)(p.prix)) donne les prix remisés.
 }
 
 // ---------- Étape 3 : le panier aux données privées ----------
 // Renvoie un objet { ajouter, retirer, total, contenu } (voir le tableau du support)
 function creerPanier() {
-  // À compléter
+  const lignes = []; // privé : invisible de l'extérieur
+  return {
+    ajouter(platId, quantite) {
+      const ligne = lignes.find((l) => l.platId === platId);
+      if (ligne) {
+        ligne.quantite += quantite;
+      } else {
+        lignes.push({ platId, quantite });
+      }
+    },
+    retirer(platId) {
+      const index = lignes.findIndex((l) => l.platId === platId);
+      if (index !== -1) lignes.splice(index, 1);
+    },
+    total(carte) {
+      return lignes.reduce((somme, l) => {
+        const plat = carte.find((p) => p.id === l.platId);
+        return somme + plat.prix * l.quantite;
+      }, 0);
+    },
+    contenu() {
+      // Q3 : on renvoie une COPIE (et de chaque ligne) : modifier la copie
+      // ne touche pas la liste privée.
+      return lignes.map((l) => ({ ...l }));
+    },
+  };
 }
 
 // ---------- Étape 4 (pour aller plus loin) : une seule fois ----------
 function uneSeuleFois(fonction) {
-  // À compléter
+  let dejaAppelee = false;
+  let resultat;
+  return (...args) => {
+    if (!dejaAppelee) {
+      resultat = fonction(...args);
+      dejaAppelee = true;
+    }
+    return resultat;
+  };
 }
 
 // ---------- Vérifications : ne pas modifier ----------
