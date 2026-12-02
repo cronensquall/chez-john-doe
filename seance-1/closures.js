@@ -124,3 +124,6 @@ verifier("la fonction n'est appelée qu'une fois", essayer(() => {
 }), ["commande 7 envoyée", "commande 7 envoyée", 1]);
 
 bilan();
+console.log("chris")
+
+
