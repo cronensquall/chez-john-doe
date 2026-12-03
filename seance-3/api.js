@@ -9,28 +9,71 @@ class ErreurHttp extends Error {
   constructor(statut, message, details = []) {
     super(message);
     this.name = "ErreurHttp";
-    // À compléter : gardez statut et details dans this
+    this.statut = statut;
+    this.details = details;
   }
 }
 
 // ---------- Étape 2 : fetch + vérification de reponse.ok ----------
 async function obtenirJSON(url, options) {
-  // À compléter
+  const reponse = await fetch(url, options);
+  if (!reponse.ok) {
+    let message = `Erreur HTTP ${reponse.status}`;
+    let details = [];
+    try {
+      const donnees = await reponse.json();
+      if (donnees.erreur) message = donnees.erreur;
+      if (donnees.details) details = donnees.details;
+    } catch {
+      // ignore : pas de JSON
+    }
+    throw new ErreurHttp(reponse.status, message, details);
+  }
+  return reponse.json();
 }
 
 // ---------- Étape 1 : la carte ----------
 async function lireCarte() {
-  // À compléter
+  const reponse = await fetch(`${API}/plats`);
+  if (!reponse.ok) {
+    throw new ErreurHttp(reponse.status, `Erreur HTTP ${reponse.status}`);
+  }
+  return reponse.json();
 }
 
 // ---------- Étape 3 : un message clair pour chaque erreur ----------
 function messagePourUtilisateur(erreur) {
-  // À compléter
+  if (erreur instanceof ErreurHttp) {
+    if (erreur.statut === 404) {
+      return "Plat introuvable";
+    }
+    if (erreur.statut >= 500) {
+      return "Le service a un problème, réessayez plus tard";
+    }
+  }
+  if (erreur instanceof SyntaxError) {
+    return "Réponse illisible du serveur";
+  }
+  if (erreur instanceof TypeError) {
+    return "Impossible de joindre le serveur";
+  }
+  return erreur.message;
 }
 
 // ---------- Étape 4 : envoyer une commande en POST ----------
 async function passerCommande(client, lignes) {
-  // À compléter
+  const reponse = await fetch(`${API}/commandes`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ client, lignes }),
+  });
+  if (!reponse.ok) {
+    const donnees = await reponse.json();
+    throw new ErreurHttp(reponse.status, donnees.erreur, donnees.details);
+  }
+  return reponse.json();
 }
 
 // ---------- Exécution : ne pas modifier ----------

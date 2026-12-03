@@ -9,11 +9,13 @@ function resumerCommande(commande) {
   const { id, client, adresse: { quartier } } = commande;
   return `Commande ${id} – ${client} (${quartier})`;
 }
+//a corriger 
 
 // 2. categorie vaut "plat" et disponible vaut true par défaut
 function creerPlat({ nom, prix, categorie = "plat", disponible = true }) {
   return { nom, prix, categorie, disponible };
 }
+// a corriger
 
 // 3. Une copie du plat sans la propriété id
 function sansIdentifiant(plat) {
