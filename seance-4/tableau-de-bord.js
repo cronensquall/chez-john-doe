@@ -7,27 +7,63 @@ import { verifier, bilan, pause } from "../outils/verifier.js";
 // 1. Carte (/plats) et commandes (/commandes) EN MÊME TEMPS. Renvoie { plats, commandes }
 async function chargerTout() {
   // À compléter
+  const [plats, commandes] = await Promise.all([
+    obtenirJSON(`${API}/plats`),
+    obtenirJSON(`${API}/commandes`)
+  ]);
+  return { plats, commandes };
 }
 
 // 3. Promise.all sur /plats, /commandes et /erreur (les « promotions », en panne)
 async function tableauDeBordAll() {
   // À compléter
+  const [plats, commandes, promotions] = await Promise.all([
+    obtenirJSON(`${API}/plats`),
+    obtenirJSON(`${API}/commandes`),
+    obtenirJSON(`${API}/erreur`)
+  ]);
+  return { plats, commandes, promotions };
 }
 
 // 4. Promise.allSettled sur les mêmes adresses.
 // Renvoie { plats, commandes, promotions, erreurs } : null pour un bloc en échec, erreurs = les messages
 async function tableauDeBordAllSettled() {
   // À compléter
+  const resultats = await Promise.allSettled([
+    obtenirJSON(`${API}/plats`),
+    obtenirJSON(`${API}/commandes`),
+    obtenirJSON(`${API}/erreur`)
+  ]);
+
+  const plats = resultats[0].status === "fulfilled" ? resultats[0].value : null;
+  const commandes = resultats[1].status === "fulfilled" ? resultats[1].value : null;
+  const promotions = resultats[2].status === "fulfilled" ? resultats[2].value : null;
+  const erreurs = resultats
+    .filter(r => r.status === "rejected")
+    .map(r => r.reason.message);
+
+  return { plats, commandes, promotions, erreurs };
 }
 
 // 6. La valeur de « promesse » si elle arrive avant « ms » millisecondes, sinon l'erreur "Délai dépassé"
 async function avecDelaiMaximum(promesse, ms) {
   // À compléter
+  const delai = pause(ms).then(() => {
+    throw new Error("Délai dépassé");
+  });
+  return await Promise.race([promesse, delai]);
 }
 
 // 7. Promise.any sur /aleatoire, /instable?echecs=1&cle=<unique> et /lent?ms=1500
 async function premiereReponse() {
   // À compléter
+  const cle = Date.now().toString();
+  const resultats = await Promise.any([
+    obtenirJSON(`${API}/aleatoire`),
+    obtenirJSON(`${API}/instable?echecs=1&cle=${cle}`),
+    obtenirJSON(`${API}/lent?ms=1500`)
+  ]);
+  return resultats;
 }
 
 // ---------- Exécution : ne pas modifier ----------
