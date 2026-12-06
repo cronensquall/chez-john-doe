@@ -5,8 +5,9 @@ import { plats, commandes } from "../donnees/menu.js";
 import { verifier, bilan } from "../outils/verifier.js";
 
 // 1. "Commande 101 – Koffi (Cocody)" — destructurez dans les paramètres
-function resumerCommande({ id, client, adresse: { quartier } }) {
-  return `Commande ${id} – ${client} (${quartier})`;
+function resumerCommande(commande) {
+  const {id,client,adresse}=commande
+  return `Commande ${id} – ${client} (${adreese.quartier})`;
 } 
 
 // 2. categorie vaut "plat" et disponible vaut true par défaut
@@ -27,8 +28,10 @@ function premierEtLeReste(liste) {
 }
 
 // 5. [a, b] devient [b, a]
-function echanger([a, b]) {
-  return [b, a];
+function echanger(paire) {
+  let [a,b]=paire;
+  [b,a]=[a,b]
+  return [a,b];
 }
 
 // 6. La somme de tous les arguments
